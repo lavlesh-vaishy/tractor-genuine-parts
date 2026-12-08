@@ -77,6 +77,32 @@ footer{text-align:center;color:var(--m);font-size:12px;padding:20px 12px 100px}
 .shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:35;display:none}
 .shade.open{display:block}
 #installBtn{display:none;margin-top:12px;background:var(--y);color:#1c1917;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+
+.userbtn{margin-left:auto;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 10px;font-weight:600;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;flex:none;max-width:140px;overflow:hidden;white-space:nowrap}
+.userbtn img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.cartbtn{margin-left:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+@media(min-width:700px){.modal{align-items:center}}
+.mbox{background:#fff;width:100%;max-width:440px;border-radius:18px 18px 0 0;max-height:92vh;overflow:auto;padding:18px}
+@media(min-width:700px){.mbox{border-radius:18px}}
+.mbox h3{color:var(--g);font-size:20px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.mbox h3 button{background:none;border:0;font-size:26px;cursor:pointer;color:var(--m)}
+.mbox p.sub{color:var(--m);font-size:13px;margin-bottom:14px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px;font-size:15px;font-weight:600;cursor:pointer;color:var(--t)}
+.or{text-align:center;color:var(--m);font-size:13px;margin:14px 0;position:relative}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--t)}
+.phone{display:flex;gap:6px}.phone span{padding:11px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600}
+.pbtn{width:100%;background:var(--g);color:#fff;border:0;border-radius:10px;padding:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px}
+.pbtn:disabled{opacity:.6}
+.lbtn{width:100%;background:#fff;color:#b91c1c;border:1.5px solid #fecaca;border-radius:10px;padding:11px;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px}
+.err{color:#b91c1c;font-size:13px;min-height:18px;margin-top:6px}
+.ok{color:var(--g2)}
+.avatar{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.avatar img,.avatar .ph{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-size:34px}
+.avatar label{background:var(--y);padding:8px 12px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -84,6 +110,7 @@ footer{text-align:center;color:var(--m);font-size:12px;padding:20px 12px 100px}
  <div class="top">
   <div class="logo">🚜</div>
   <div class="brandname">TRACTOR GENUINE PARTS<small>बरगवां, जिला सिंगरौली (MP)</small></div>
+  <button class="userbtn" id="userBtn" onclick="openAuth()">👤 लॉगिन</button>
   <button class="cartbtn" onclick="openCart()">🧾 लिस्ट <span id="cc">0</span></button>
  </div>
 </header>
@@ -125,6 +152,40 @@ footer{text-align:center;color:var(--m);font-size:12px;padding:20px 12px 100px}
 <footer>© TRACTOR GENUINE PARTS, बरगवां, सिंगरौली (MP)</footer>
 
 <button class="fab" id="fab" onclick="openCart()">🧾 लिस्ट भेजें (<span id="fc">0</span>)</button>
+
+<div class="modal" id="authModal"><div class="mbox">
+ <div id="loginView">
+  <h3>लॉगिन / साइन अप <button onclick="closeAuth()">×</button></h3>
+  <p class="sub">Gmail या मोबाइल नंबर से लॉगिन करें। नया खाता अपने आप बन जाएगा।</p>
+  <button class="gbtn" onclick="googleLogin()"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Gmail से लॉगिन करें</button>
+  <div class="or">— या मोबाइल नंबर से —</div>
+  <div id="phoneStep">
+   <div class="fld"><label>मोबाइल नंबर</label><div class="phone"><span>+91</span><input id="phoneIn" type="tel" maxlength="10" inputmode="numeric" placeholder="10 अंकों का नंबर"></div></div>
+   <button class="pbtn" id="otpBtn" onclick="sendOtp()">OTP भेजें</button>
+  </div>
+  <div id="otpStep" style="display:none">
+   <div class="fld"><label>OTP डालें</label><input id="otpIn" type="tel" maxlength="6" inputmode="numeric" placeholder="6 अंकों का OTP"></div>
+   <button class="pbtn" id="verBtn" onclick="verifyOtp()">लॉगिन करें</button>
+  </div>
+  <div id="recap"></div>
+  <div class="err" id="loginErr"></div>
+ </div>
+ <div id="profileView" style="display:none">
+  <h3>मेरी प्रोफ़ाइल <button onclick="closeAuth()">×</button></h3>
+  <p class="sub" id="profSub">अपनी जानकारी भरें ताकि पार्ट्स ऑर्डर करना आसान हो।</p>
+  <div class="avatar"><div id="avWrap"><div class="ph">👤</div></div><label>📷 फोटो लगाएँ<input type="file" id="photoIn" accept="image/*" hidden></label></div>
+  <div class="fld"><label>पूरा नाम *</label><input id="pName"></div>
+  <div class="fld"><label>मोबाइल नंबर *</label><input id="pPhone" type="tel" maxlength="13" inputmode="numeric"></div>
+  <div class="fld"><label>ईमेल (Gmail)</label><input id="pEmail" type="email"></div>
+  <div class="fld"><label>गाँव / पता *</label><input id="pVillage"></div>
+  <div class="fld"><label>जिला</label><input id="pDistrict" placeholder="सिंगरौली"></div>
+  <div class="fld"><label>ट्रैक्टर ब्रांड</label><select id="pBrand"></select></div>
+  <div class="fld"><label>ट्रैक्टर मॉडल</label><input id="pModel" placeholder="जैसे: 575 DI"></div>
+  <button class="pbtn" id="saveBtn" onclick="saveProfile()">सेव करें</button>
+  <button class="lbtn" onclick="logout()">लॉगआउट</button>
+  <div class="err" id="profErr"></div>
+ </div>
+</div></div>
 <div class="shade" id="shade" onclick="closeCart()"></div>
 <div class="drawer" id="drawer">
  <header><span>🧾 आपकी पार्ट्स लिस्ट</span><button onclick="closeCart()">×</button></header>
@@ -135,6 +196,9 @@ footer{text-align:center;color:var(--m);font-size:12px;padding:20px 12px 100px}
  </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 // दुकान का WhatsApp नंबर यहाँ डालें (91 के साथ, जैसे "919876543210"). खाली रहेगा तो WhatsApp में कॉन्टैक्ट चुनने का ऑप्शन आएगा।
 const SHOP_WHATSAPP = "";
@@ -186,8 +250,48 @@ function closeCart(){$("drawer").classList.remove("open");$("shade").classList.r
 function sendWA(){const ks=Object.keys(cart);if(!ks.length){alert("पहले कुछ पार्ट्स लिस्ट में जोड़ें");return}
  let t="नमस्ते TRACTOR GENUINE PARTS,\nमुझे ये पार्ट्स चाहिए:\n";
  ks.forEach((k,n)=>{const c=cart[k],p=D.parts[c.i];t+=`${n+1}. ${p[2]} (${p[1]})${c.b?" – "+c.b:""} × ${c.q}\n`});
- const nm=$("cname").value.trim();if(nm)t+="\n"+nm;t+="\nकृपया रेट और स्टॉक बताएँ।";
+ const nm=$("cname").value.trim();if(nm)t+="\n"+nm;if(prof&&prof.name)t+=`\nग्राहक: ${prof.name}, ${prof.village}${prof.district?", "+prof.district:""} | मो: ${prof.phone}${prof.brand?" | ट्रैक्टर: "+prof.brand+" "+(prof.model||""):""}`;t+="\nकृपया रेट और स्टॉक बताएँ।";
  window.open((SHOP_WHATSAPP?`https://wa.me/${SHOP_WHATSAPP}`:"https://wa.me/")+"?text="+encodeURIComponent(t),"_blank")}
+
+// ===== लॉगिन / साइन अप (Firebase) =====
+const FB_CONFIG = {};
+let auth=null, db=null, user=null, prof=null, confirmRes=null, recaptcha=null, photoData="";
+$("pBrand").innerHTML='<option value="">चुनें</option>'+D.brands.map(b=>`<option>${b[0]}</option>`).join("")+'<option>अन्य</option>';
+if(FB_CONFIG.apiKey){firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore();auth.languageCode="hi";
+ auth.onAuthStateChanged(async u=>{user=u;prof=null;
+  if(u){try{const s=await db.collection("customers").doc(u.uid).get();prof=s.exists?s.data():null}catch(e){}
+   if(!prof||!prof.name){fillProfile();showView("profile");$("authModal").classList.add("open")}}
+  drawUser()});
+ auth.getRedirectResult().catch(e=>$("loginErr").textContent=msg(e));}
+function msg(e){const c=(e&&e.code)||"";return ({"auth/invalid-phone-number":"मोबाइल नंबर सही नहीं है","auth/invalid-verification-code":"OTP गलत है","auth/code-expired":"OTP की समय सीमा खत्म, दोबारा भेजें","auth/too-many-requests":"बहुत ज़्यादा कोशिश, थोड़ी देर बाद करें","auth/popup-closed-by-user":"लॉगिन विंडो बंद हो गई","auth/network-request-failed":"इंटरनेट चेक करें","auth/operation-not-allowed":"यह लॉगिन तरीका अभी चालू नहीं है","auth/unauthorized-domain":"यह वेबसाइट अभी लॉगिन के लिए जुड़ी नहीं है"})[c]||("कुछ गड़बड़ हुई: "+(e.message||c))}
+function drawUser(){const b=$("userBtn");if(user){const n=(prof&&prof.name)||user.displayName||"प्रोफ़ाइल";const ph=(prof&&prof.photo)||user.photoURL;b.innerHTML=(ph?`<img src="${ph}">`:"👤 ")+n.split(" ")[0]}else b.innerHTML="👤 लॉगिन"}
+function showView(v){$("loginView").style.display=v==="login"?"block":"none";$("profileView").style.display=v==="profile"?"block":"none"}
+function openAuth(){if(!auth){alert("लॉगिन जल्द चालू होगा");return}$("loginErr").textContent="";$("profErr").textContent="";if(user){fillProfile();showView("profile")}else showView("login");$("authModal").classList.add("open")}
+function closeAuth(){$("authModal").classList.remove("open")}
+$("authModal").onclick=e=>{if(e.target.id==="authModal")closeAuth()};
+async function googleLogin(){$("loginErr").textContent="";const p=new firebase.auth.GoogleAuthProvider();
+ try{await auth.signInWithPopup(p);closeAuth()}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"){auth.signInWithRedirect(p)}else $("loginErr").textContent=msg(e)}}
+async function sendOtp(){const n=$("phoneIn").value.replace(/\D/g,"");if(n.length!==10){$("loginErr").textContent="10 अंकों का मोबाइल नंबर डालें";return}
+ $("otpBtn").disabled=true;$("loginErr").textContent="";
+ try{if(!recaptcha){recaptcha=new firebase.auth.RecaptchaVerifier("recap",{size:"invisible"})}
+  confirmRes=await auth.signInWithPhoneNumber("+91"+n,recaptcha);$("phoneStep").style.display="none";$("otpStep").style.display="block";$("loginErr").innerHTML='<span class="ok">OTP भेज दिया गया है ✓</span>'}
+ catch(e){$("loginErr").textContent=msg(e);try{recaptcha.clear()}catch(x){}recaptcha=null;$("recap").innerHTML=""}
+ $("otpBtn").disabled=false}
+async function verifyOtp(){const c=$("otpIn").value.trim();if(c.length<6){$("loginErr").textContent="6 अंकों का OTP डालें";return}
+ $("verBtn").disabled=true;try{await confirmRes.confirm(c);$("phoneStep").style.display="block";$("otpStep").style.display="none";closeAuth()}catch(e){$("loginErr").textContent=msg(e)}$("verBtn").disabled=false}
+function fillProfile(){const p=prof||{};photoData=p.photo||(user&&user.photoURL)||"";
+ $("pName").value=p.name||(user&&user.displayName)||"";$("pPhone").value=p.phone||((user&&user.phoneNumber)||"").replace("+91","");
+ $("pEmail").value=p.email||(user&&user.email)||"";$("pVillage").value=p.village||"";$("pDistrict").value=p.district||"";
+ $("pBrand").value=p.brand||"";$("pModel").value=p.model||"";$("profSub").textContent=prof&&prof.name?"अपनी जानकारी देखें या बदलें।":"स्वागत है! अपनी जानकारी भरें ताकि पार्ट्स ऑर्डर करना आसान हो।";drawAv()}
+function drawAv(){$("avWrap").innerHTML=photoData?`<img src="${photoData}">`:`<div class="ph">👤</div>`}
+$("photoIn").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=256,c=document.createElement("canvas");c.width=c.height=s;const x=c.getContext("2d");const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);photoData=c.toDataURL("image/jpeg",0.8);drawAv()};im.src=r.result};r.readAsDataURL(f)};
+async function saveProfile(){const d={name:$("pName").value.trim(),phone:$("pPhone").value.replace(/\D/g,"").slice(-10),email:$("pEmail").value.trim(),village:$("pVillage").value.trim(),district:$("pDistrict").value.trim(),brand:$("pBrand").value,model:$("pModel").value.trim(),photo:photoData||"",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ if(!d.name||d.phone.length!==10||!d.village){$("profErr").textContent="नाम, 10 अंकों का मोबाइल और गाँव ज़रूरी है";return}
+ $("saveBtn").disabled=true;$("profErr").textContent="";
+ try{if(!prof)d.createdAt=firebase.firestore.FieldValue.serverTimestamp();await db.collection("customers").doc(user.uid).set(d,{merge:true});prof=Object.assign({},prof,d);drawUser();$("profErr").innerHTML='<span class="ok">सेव हो गया ✓</span>';setTimeout(closeAuth,700)}
+ catch(e){$("profErr").textContent="सेव नहीं हुआ: "+(e.message||e)}$("saveBtn").disabled=false}
+async function logout(){await auth.signOut();closeAuth()}
+
 save();render(true);
 // PWA
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
