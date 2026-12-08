@@ -1,0 +1,16 @@
+{
+  "name": "TRACTOR GENUINE PARTS",
+  "short_name": "Tractor Parts",
+  "description": "सभी ब्रांड के ट्रैक्टर पार्ट्स – बरगवां, सिंगरौली",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f2",
+  "theme_color": "#14532d",
+  "lang": "hi",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}
