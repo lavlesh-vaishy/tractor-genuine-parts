@@ -254,7 +254,7 @@ function sendWA(){const ks=Object.keys(cart);if(!ks.length){alert("पहले 
  window.open((SHOP_WHATSAPP?`https://wa.me/${SHOP_WHATSAPP}`:"https://wa.me/")+"?text="+encodeURIComponent(t),"_blank")}
 
 // ===== लॉगिन / साइन अप (Firebase) =====
-const FB_CONFIG = {};
+const FB_CONFIG = {"apiKey":"AIzaSyCm1JilVf5QOz6GrSedx7edwVcwCODD2f0","authDomain":"tractor-genuine-parts-1a13a.firebaseapp.com","projectId":"tractor-genuine-parts-1a13a","storageBucket":"tractor-genuine-parts-1a13a.firebasestorage.app","messagingSenderId":"1044987829847","appId":"1:1044987829847:web:95d2e90c876d47c3698d12"};
 let auth=null, db=null, user=null, prof=null, confirmRes=null, recaptcha=null, photoData="";
 $("pBrand").innerHTML='<option value="">चुनें</option>'+D.brands.map(b=>`<option>${b[0]}</option>`).join("")+'<option>अन्य</option>';
 if(FB_CONFIG.apiKey){firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore();auth.languageCode="hi";
