@@ -1,5 +1,5 @@
 // Network-first: नया बदलाव तुरंत दिखे, ऑफलाइन में कैश से चले
-const C="tgp-v1";
+const C="tgp-v2";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./","index.html","manifest.json","icon.svg"])))});
 self.addEventListener("activate",e=>{e.waitUntil(self.clients.claim())});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;
