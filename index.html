@@ -103,6 +103,23 @@ footer{text-align:center;color:var(--m);font-size:12px;padding:20px 12px 100px}
 .avatar{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .avatar img,.avatar .ph{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-size:34px}
 .avatar label{background:var(--y);padding:8px 12px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer}
+
+/* ===== Glass overlays: पीछे का कंटेंट धुंधला (frosted), ऊपर का पैनल कांच जैसा ===== */
+.shade{display:block;visibility:hidden;opacity:0;pointer-events:none;background:rgba(15,23,20,.28);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);transition:opacity .25s ease,visibility 0s linear .25s}
+.shade.open{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .25s ease,visibility 0s}
+.modal{display:flex;visibility:hidden;opacity:0;pointer-events:none;background:rgba(15,23,20,.28);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);transition:opacity .25s ease,visibility 0s linear .25s}
+.modal.open{display:flex;visibility:visible;opacity:1;pointer-events:auto;transition:opacity .25s ease,visibility 0s}
+.drawer{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.55);border-bottom:0;box-shadow:0 -12px 40px rgba(15,23,20,.22);transition:transform .25s ease;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer:not(.open){transition:transform .25s ease,visibility 0s linear .25s}
+.drawer .dfoot{border-top-color:rgba(255,255,255,.6)}
+.drawer .it{border-bottom-color:rgba(28,25,23,.08)}
+.mbox{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:0 18px 50px rgba(15,23,20,.25);transform:translateY(24px);opacity:0;transition:transform .25s ease,opacity .25s ease}
+.modal.open .mbox{transform:none;opacity:1}
+html.lock,body.lock{overflow:hidden}
+@media(max-width:600px){.shade,.modal{-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}.drawer,.mbox{-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.shade,.modal{background:rgba(0,0,0,.45)}.drawer,.mbox{background:#fff}}
+@media(prefers-reduced-motion:reduce){.shade,.modal,.drawer,.mbox,.shade.open,.modal.open,.drawer:not(.open){transition:none}.mbox{transform:none}}
 </style>
 </head>
 <body>
@@ -257,7 +274,7 @@ function sendWA(){const ks=Object.keys(cart);if(!ks.length){alert("पहले 
 const FB_CONFIG = {"apiKey":"AIzaSyCm1JilVf5QOz6GrSedx7edwVcwCODD2f0","authDomain":"tractor-genuine-parts-1a13a.firebaseapp.com","projectId":"tractor-genuine-parts-1a13a","storageBucket":"tractor-genuine-parts-1a13a.firebasestorage.app","messagingSenderId":"1044987829847","appId":"1:1044987829847:web:95d2e90c876d47c3698d12"};
 let auth=null, db=null, user=null, prof=null, confirmRes=null, recaptcha=null, photoData="";
 $("pBrand").innerHTML='<option value="">चुनें</option>'+D.brands.map(b=>`<option>${b[0]}</option>`).join("")+'<option>अन्य</option>';
-if(FB_CONFIG.apiKey){firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore();auth.languageCode="hi";
+if(FB_CONFIG.apiKey&&window.firebase){firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore();auth.languageCode="hi";
  auth.onAuthStateChanged(async u=>{user=u;prof=null;
   if(u){try{const s=await db.collection("customers").doc(u.uid).get();prof=s.exists?s.data():null}catch(e){}
    if(!prof||!prof.name){fillProfile();showView("profile");$("authModal").classList.add("open")}}
@@ -297,6 +314,28 @@ save();render(true);
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
 let dp;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("installBtn").style.display="inline-block"});
 $("installBtn").onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$("installBtn").style.display="none"};
+
+// ===== Glass overlays: लेयर स्टैक, स्क्रॉल लॉक, Back बटन, Esc =====
+(function(){
+ const L={drawer:{el:$("drawer"),close:()=>closeCart()},authModal:{el:$("authModal"),close:()=>closeAuth()}};
+ const stack=[];let skipPop=0,fromPop=false,lastFocus=null;
+ $("drawer").setAttribute("role","dialog");$("drawer").setAttribute("aria-modal","true");
+ const mb=document.querySelector("#authModal .mbox");mb.setAttribute("role","dialog");mb.setAttribute("aria-modal","true");
+ function lock(on){const de=document.documentElement,b=document.body;
+  if(on&&!b.classList.contains("lock")){const sw=window.innerWidth-de.clientWidth;if(sw>0)b.style.paddingRight=sw+"px";de.classList.add("lock");b.classList.add("lock")}
+  if(!on){de.classList.remove("lock");b.classList.remove("lock");b.style.paddingRight=""}}
+ function opened(id){if(stack.includes(id))return;if(!stack.length)lastFocus=document.activeElement;stack.push(id);lock(true);
+  try{history.pushState({tgpLayer:id},"")}catch(e){}}
+ function closed(id){const i=stack.indexOf(id);if(i<0)return;stack.splice(i,1);
+  if(!fromPop&&history.state&&history.state.tgpLayer===id){skipPop++;history.back()}
+  if(!stack.length){lock(false);if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}lastFocus=null}}
+ const mo=new MutationObserver(ms=>ms.forEach(m=>{const id=m.target.id;m.target.classList.contains("open")?opened(id):closed(id)}));
+ Object.keys(L).forEach(id=>{mo.observe(L[id].el,{attributes:true,attributeFilter:["class"]});if(L[id].el.classList.contains("open"))opened(id)});
+ function closeTop(viaPop){const id=stack[stack.length-1];if(!id)return false;fromPop=!!viaPop;L[id].close();mo.takeRecords().forEach(m=>{const t=m.target;t.classList.contains("open")?opened(t.id):closed(t.id)});fromPop=false;return true}
+ window.addEventListener("popstate",()=>{if(skipPop>0){skipPop--;return}closeTop(true)});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&stack.length){e.preventDefault();closeTop(false)}});
+ window.tgpLayers=stack;
+})();
 </script>
 </body>
 </html>
