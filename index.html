@@ -120,9 +120,58 @@ html.lock,body.lock{overflow:hidden}
 @media(max-width:600px){.shade,.modal{-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}.drawer,.mbox{-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.shade,.modal{background:rgba(0,0,0,.45)}.drawer,.mbox{background:#fff}}
 @media(prefers-reduced-motion:reduce){.shade,.modal,.drawer,.mbox,.shade.open,.modal.open,.drawer:not(.open){transition:none}.mbox{transform:none}}
+
+/* === glass theme 2026-12 === */
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;
+ background:radial-gradient(38vmax 38vmax at 12% 18%,rgba(22,101,52,.28),transparent 70%),radial-gradient(34vmax 34vmax at 88% 30%,rgba(250,204,21,.30),transparent 70%),radial-gradient(40vmax 40vmax at 30% 85%,rgba(234,179,8,.20),transparent 70%),radial-gradient(36vmax 36vmax at 85% 90%,rgba(20,83,45,.22),transparent 70%);
+ filter:blur(30px)}
+body>header{background:linear-gradient(135deg,rgba(20,83,45,.72),rgba(15,61,34,.68));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 4px 20px rgba(15,23,20,.18)}
+.cartbtn{box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.userbtn{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero{position:relative}
+.searchbox{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 30px rgba(15,23,20,.16)}
+.searchbox input,.searchbox select{background:rgba(255,255,255,.85);border-color:rgba(28,25,23,.12)}
+.chip{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);border-color:rgba(255,255,255,.6);box-shadow:0 2px 8px rgba(15,23,20,.06)}
+.chip.on{background:var(--g);border-color:var(--g)}
+.card{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 20px rgba(15,23,20,.08)}
+.tag{background:rgba(240,253,244,.8)}
+.brandinfo{background:rgba(254,252,232,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.box{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 20px rgba(15,23,20,.08)}
+.brandlist span{background:rgba(255,255,255,.55);border-color:rgba(28,25,23,.08)}
+.more{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fab{background:rgba(22,163,74,.85);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);border:1px solid rgba(255,255,255,.35)}
+.drawer header{background:linear-gradient(135deg,rgba(20,83,45,.88),rgba(15,61,34,.85));border-bottom:1px solid rgba(255,255,255,.18)}
+.drawer .dfoot textarea{background:rgba(255,255,255,.8)}
+.qty button{background:rgba(255,255,255,.75)}
+.gbtn,.fld input,.fld select,.fld textarea{background:rgba(255,255,255,.82)}
+/* loader */
+#app-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;align-content:center;gap:14px;background:rgba(246,247,242,.55);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);transition:opacity .4s ease,visibility 0s linear .4s}
+#app-loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+#app-loader .ring-wrap{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px rgba(15,23,20,.18)}
+#app-loader .ring{width:52px;height:52px;border-radius:50%;border:5px solid rgba(20,83,45,.18);border-top-color:var(--g);border-right-color:var(--y2);animation:tgpSpin .85s linear infinite}
+#app-loader .ln{font-weight:800;font-size:13px;letter-spacing:.6px;color:var(--g)}
+@keyframes tgpSpin{to{transform:rotate(360deg)}}
+/* बटन लोडिंग (OTP / सेव) – वही spinner */
+.pbtn:disabled{position:relative;color:transparent}
+.pbtn:disabled::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-right-color:var(--y);animation:tgpSpin .85s linear infinite}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ body>header{background:linear-gradient(135deg,var(--g),#0f3d22)}
+ .searchbox,.card,.box{background:rgba(255,255,255,.95)}
+ .chip{background:#fff}.chip.on{background:var(--g)}
+ #app-loader{background:rgba(246,247,242,.96)}#app-loader .ring-wrap{background:#fff}
+ .fab{background:#16a34a}}
+@media(prefers-reduced-transparency:reduce){
+ body>header{background:linear-gradient(135deg,var(--g),#0f3d22)}
+ .searchbox,.card,.box,.chip:not(.on){background:#fff}
+ #app-loader{background:var(--bg)}}
+@media(prefers-reduced-motion:reduce){#app-loader .ring,.pbtn:disabled::after{animation-duration:2.4s}}
+/* === /glass theme 2026-12 === */
 </style>
 </head>
 <body>
+<div id="app-loader" role="status" aria-live="polite" aria-label="लोड हो रहा है"><div class="ring-wrap"><div class="ring"></div></div><div class="ln">TRACTOR GENUINE PARTS</div></div>
+<script>(function(){var d=false;function h(){if(d)return;d=true;var l=document.getElementById("app-loader");if(!l)return;l.classList.add("hide");setTimeout(function(){l.remove()},500)}window.addEventListener("load",h);setTimeout(h,2500)})();</script>
 <header>
  <div class="top">
   <div class="logo">🚜</div>
