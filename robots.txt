@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lavlesh-vaishy.github.io/tractor-genuine-parts/sitemap.xml
